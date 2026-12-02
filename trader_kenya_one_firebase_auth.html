@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trader Kenya One</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--gold:#f3bd26;--muted:#b9b9b9;--line:#3c3217}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f7;font:16px system-ui,Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;color:var(--gold);font-size:1.2rem}.tag,.muted,.small{color:var(--muted)}.tag,.small{font-size:.85rem}nav{display:flex;gap:8px;flex-wrap:wrap}
+button{background:#202020;color:white;border:1px solid var(--line);padding:11px 14px;border-radius:9px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+button.active,.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:800}
+main{max-width:900px;margin:auto;padding:28px 5% 60px}.page{display:none}.page.show{display:block}
+.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h1,h2,h3{margin-top:0}.gold{color:var(--gold)}.notice{border-left:4px solid var(--gold);padding:12px 15px;background:#211c0e;border-radius:8px;color:#f3e6c2;margin:15px 0}
+.success{border-left-color:#38b66b;background:#10251a;color:#d8ffe4}.error{border-left-color:#e45b5b;background:#2b1515;color:#ffe0e0}
+label{display:block;color:var(--muted);font-size:.9rem;margin-top:12px}input{width:100%;padding:13px;border-radius:8px;border:1px solid #555;background:#101010;color:white;margin:6px 0 4px;font-size:16px}
+form{max-width:560px}button[type=submit]{margin-top:16px;width:100%}.link{background:none;border:0;color:var(--gold);padding:10px 0;text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:20px 5%;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">♛ TRADER KENYA ONE</div><div class="tag">LEARN • ANALYSE • TRADE RESPONSIBLY</div></div>
+ <nav>
+  <button class="active" data-page="home">Home</button><button data-page="register">Register</button><button data-page="login">Login</button><button data-page="account" id="accountNav" hidden>My account</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page show">
+ <div class="hero"><h1 class="gold">Welcome to Trader Kenya One</h1><p>Learn about financial markets, understand risk and practise with virtual examples.</p><button class="primary" data-go="register">Create an account</button></div>
+ <div class="notice">Educational platform only. This version does not accept deposits, offer binary options, connect to brokers, provide trade signals or execute live trades. Forex and other financial markets involve risk; profits are never guaranteed.</div>
+</section>
+<section id="register" class="page">
+ <h2 class="gold">Create your account</h2><p class="muted">Use an email address you control. Choose a unique password of at least 8 characters.</p>
+ <form id="registerForm">
+  <label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Enter your full name" required maxlength="80">
+  <label for="phone">Phone number (optional)</label><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 07XXXXXXXX" maxlength="24">
+  <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+  <label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required>
+  <button class="primary" id="registerButton" type="submit">Create account</button><p id="registerMessage" class="small" aria-live="polite"></p>
+ </form>
+</section>
+<section id="login" class="page">
+ <h2 class="gold">Login</h2><form id="loginForm">
+  <label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="Enter your email" required>
+  <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+  <button class="primary" id="loginButton" type="submit">Login</button><button class="link" id="resetButton" type="button">Forgot password?</button><p id="loginMessage" class="small" aria-live="polite"></p>
+ </form>
+</section>
+<section id="account" class="page">
+ <h2 class="gold">My account</h2><div class="card"><p id="accountName"></p><p id="accountEmail" class="muted"></p><button id="logoutButton">Log out</button></div><p class="small">Your account is managed by Firebase Authentication. Profile phone details are not saved by this first version.</p>
+</section>
+</main>
+<footer>TRADER KENYA ONE • Learn • Analyse • Trade Responsibly<br><span class="small">Educational account system • No payments or live trading</span></footer>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBkiG9MGXLcTT9JhfN51TR2QPYgca0pvqo",
+ authDomain: "trader-kenya-one.firebaseapp.com",
+ projectId: "trader-kenya-one",
+ storageBucket: "trader-kenya-one.firebasestorage.app",
+ messagingSenderId: "11553136737",
+ appId: "1:11553136737:web:07cdbaee53e32539204a20",
+ measurementId: "G-0QJQRKC7Y8"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function message(el,txt,type=''){el.textContent=txt;el.className='small '+type}
+function friendlyError(error){const c=error?.code||'';if(c.includes('email-already-in-use'))return 'This email already has an account. Please log in.';if(c.includes('invalid-email'))return 'Please enter a valid email address.';if(c.includes('weak-password'))return 'Please choose a stronger password (at least 8 characters).';if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Email or password is incorrect.';if(c.includes('too-many-requests'))return 'Too many attempts. Please wait and try again later.';if(c.includes('network-request-failed'))return 'Internet connection problem. Check your connection and try again.';if(c.includes('unauthorized-domain'))return 'This website address is not authorised in Firebase yet. We need to add its domain in Firebase Authentication settings.';return 'Something went wrong. Please check your internet connection and try again.'}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('registerForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('fullName').value.trim(),email=$('email').value.trim(),password=$('password').value,confirm=$('confirmPassword').value,btn=$('registerButton'),msg=$('registerMessage');if(password!==confirm){message(msg,'The passwords do not match. Please check them.','error');return}btn.disabled=true;message(msg,'Creating your account securely…');try{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});message(msg,'Your account was created successfully. You are now logged in.','success');$('registerForm').reset()}catch(err){message(msg,friendlyError(err),'error')}finally{btn.disabled=false}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginButton'),msg=$('loginMessage');btn.disabled=true;message(msg,'Signing in…');try{await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);message(msg,'Login successful.','success')}catch(err){message(msg,friendlyError(err),'error')}finally{btn.disabled=false}});
+$('resetButton').addEventListener('click',async()=>{const email=$('loginEmail').value.trim(),msg=$('loginMessage');if(!email){message(msg,'Enter your email address first, then tap Forgot password.','error');return}try{await sendPasswordResetEmail(auth,email);message(msg,'If an account exists for this email, a password reset email has been sent. Check your inbox and spam folder.','success')}catch(err){message(msg,friendlyError(err),'error')}});
+$('logoutButton').addEventListener('click',async()=>{try{await signOut(auth);show('home')}catch(err){alert(friendlyError(err))}});
+onAuthStateChanged(auth,user=>{if(user){$('accountNav').hidden=false;$('accountName').textContent='Welcome, '+(user.displayName||'Trader Kenya One member');$('accountEmail').textContent=user.email||'';show('account')}else{$('accountNav').hidden=true;if($('account').classList.contains('show'))show('home')}});
+</script>
+</body></html>
