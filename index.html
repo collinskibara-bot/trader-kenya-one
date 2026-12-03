@@ -1,6 +1,134 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trader Kenya One</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--gold:#f3bd26;--muted:#b9b9b9;--line:#3c3217}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f7;font:16px system-ui,Arial,sans-serif}
+header{padding:16px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;color:var(--gold);font-size:1.15rem}.tag,.muted,.small{color:var(--muted)}.tag,.small{font-size:.85rem}nav{display:flex;gap:7px;flex-wrap:wrap}
+button,select{background:#202020;color:white;border:1px solid var(--line);padding:11px 13px;border-radius:9px;cursor:pointer;font:inherit}
+button:disabled{opacity:.55;cursor:wait}button.active,.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:800}
+main{max-width:950px;margin:auto;padding:24px 5% 55px}.page{display:none}.page.show{display:block}
+.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h1,h2,h3{margin-top:0}.gold{color:var(--gold)}.notice{border-left:4px solid var(--gold);padding:12px 14px;background:#211c0e;border-radius:8px;color:#f3e6c2;margin:15px 0}
+.success{border-left-color:#38b66b;background:#10251a;color:#d8ffe4}.error{border-left-color:#e45b5b;background:#2b1515;color:#ffe0e0}
+label{display:block;color:var(--muted);font-size:.9rem;margin-top:12px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #555;background:#101010;color:white;margin:6px 0 4px;font-size:16px}
+form{max-width:560px}button[type=submit]{margin-top:16px;width:100%}.link{background:none;border:0;color:var(--gold);padding:10px 0;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lesson{border:1px solid var(--line);border-radius:12px;padding:15px;background:#121212}
+.lesson p{color:#ddd}.pill{display:inline-block;border:1px solid var(--line);padding:4px 9px;border-radius:20px;color:var(--gold);font-size:.8rem}
+.stat{font-size:1.5rem;font-weight:800;color:var(--gold)}.choice{display:flex;gap:10px;flex-wrap:wrap}.choice button{flex:1;min-width:110px}
+footer{border-top:1px solid var(--line);padding:20px 5%;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">♛ TRADER KENYA ONE</div><div class="tag">LEARN • ANALYSE • PRACTISE RESPONSIBLY</div></div>
+ <nav>
+  <button class="active" data-page="home">Home</button><button data-page="academy">Academy</button><button data-page="practice">Demo practice</button><button data-page="register">Register</button><button data-page="login">Login</button><button data-page="account" id="accountNav" hidden>My account</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page show">
+ <div class="hero"><h1 class="gold">Welcome to Trader Kenya One</h1><p>Build your knowledge of Forex and understand binary options through lessons and simulated examples. Practise safely with virtual money.</p><div class="choice"><button class="primary" data-go="academy">Start learning</button><button data-go="practice">Try demo practice</button></div></div>
+ <div class="notice"><strong>Important:</strong> This is an educational prototype. It does not accept deposits, connect to brokers, provide trade signals or execute live trades. The demo uses fictional price movements and virtual money only. No profit is guaranteed. Real-money binary options are not enabled.</div>
+ <div class="grid"><div class="card"><h3 class="gold">Forex Academy</h3><p>Learn currency pairs, trends, charts, support and resistance, and risk management.</p></div><div class="card"><h3 class="gold">Binary Options Education</h3><p>Understand fixed-time contracts, payouts and losses using examples only.</p></div><div class="card"><h3 class="gold">Virtual practice</h3><p>Try a simple simulated price-direction exercise. Your balance is not real money.</p></div></div>
+</section>
+<section id="academy" class="page">
+ <h2 class="gold">Learning Academy</h2><p class="muted">Start with these short beginner lessons. Read each lesson before taking its quiz.</p>
+ <div class="grid">
+  <article class="lesson"><span class="pill">Forex • Lesson 1</span><h3>What is Forex?</h3><p>Forex is the market where currencies are exchanged. A pair such as EUR/USD compares the euro with the US dollar. The first currency is the base currency.</p></article>
+  <article class="lesson"><span class="pill">Forex • Lesson 2</span><h3>Currency pairs</h3><p>In EUR/USD, if the price rises, the euro is becoming stronger against the US dollar (or the dollar weaker) in that pair. A pip is a small unit of price movement.</p></article>
+  <article class="lesson"><span class="pill">Forex • Lesson 3</span><h3>Market trends</h3><p>An uptrend makes higher highs and higher lows. A downtrend makes lower highs and lower lows. When direction is unclear, waiting and observing is sensible.</p></article>
+  <article class="lesson"><span class="pill">Forex • Lesson 4</span><h3>Support and resistance</h3><p>Support is an area where falling prices have often paused. Resistance is an area where rising prices have often paused. They are zones, not guaranteed barriers.</p></article>
+  <article class="lesson"><span class="pill">Forex • Lesson 5</span><h3>Stop-loss and risk</h3><p>A stop-loss is an instruction intended to close a trade at a chosen loss level. It can help manage risk, but execution price is not guaranteed in fast markets.</p></article>
+  <article class="lesson"><span class="pill">Binary education</span><h3>Fixed-time contracts</h3><p>A binary option is a high-risk contract with a yes/no outcome at expiry. A correct prediction may receive a fixed payout; an incorrect one may lose the stake. This site does not offer real contracts.</p></article>
+ </div>
+ <div class="card"><h3 class="gold">Quick knowledge check</h3><p>What does a stop-loss help you do?</p><div class="choice"><button data-answer="wrong">Guarantee profit</button><button data-answer="right">Limit a planned loss</button><button data-answer="wrong">Remove all market risk</button></div><p id="quizMessage" class="small" aria-live="polite"></p></div>
+</section>
+<section id="practice" class="page">
+ <h2 class="gold">Virtual demo practice</h2>
+ <div class="notice">Practice mode only. Starting virtual balance: KSh 10,000. These are fictional price movements, not live market prices or trading advice.</div>
+ <div class="grid">
+  <div class="card"><div class="muted">Virtual balance</div><div class="stat" id="balance">KSh 10,000</div></div>
+  <div class="card"><div class="muted">Simulated asset</div><div class="stat">EUR/USD</div><div class="small">Fictional starting price: <span id="price">1.08000</span></div></div>
+ </div>
+ <div class="card">
+  <h3>Make a practice prediction</h3>
+  <p class="muted">Choose whether the fictional price will move up or down in this exercise.</p>
+  <label for="stake">Virtual stake (KSh)</label><input id="stake" type="number" min="100" max="10000" step="100" value="500">
+  <p class="small">Illustrative return if correct: 80% profit on your virtual stake. If incorrect, the virtual stake is deducted. This example is not a real payout offer.</p>
+  <div class="choice"><button class="primary" id="predictUp">Price goes UP</button><button id="predictDown">Price goes DOWN</button></div>
+  <p id="practiceMessage" aria-live="polite"></p>
+  <button id="resetDemo">Reset virtual balance</button>
+ </div>
+ <p class="small">The result is randomly simulated when you press a prediction button. It does not use live data and cannot teach you to predict real market movements reliably.</p>
+</section>
+<section id="register" class="page">
+ <h2 class="gold">Create your account</h2><p class="muted">Use an email address you control. Choose a unique password of at least 8 characters.</p>
+ <form id="registerForm">
+  <label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Enter your full name" required maxlength="80">
+  <label for="phone">Phone number (optional)</label><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 07XXXXXXXX" maxlength="24">
+  <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+  <label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required>
+  <button class="primary" id="registerButton" type="submit">Create account</button><p id="registerMessage" class="small" aria-live="polite"></p>
+ </form>
+</section>
+<section id="login" class="page">
+ <h2 class="gold">Login</h2><form id="loginForm">
+  <label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="Enter your email" required>
+  <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+  <button class="primary" id="loginButton" type="submit">Login</button><button class="link" id="resetButton" type="button">Forgot password?</button><p id="loginMessage" class="small" aria-live="polite"></p>
+ </form>
+</section>
+<section id="account" class="page">
+ <h2 class="gold">My account</h2><div class="card"><p id="accountName"></p><p id="accountEmail" class="muted"></p><button id="logoutButton">Log out</button></div><p class="small">Your account is managed by Firebase Authentication. Profile phone details and learning progress are not saved to an online database in this prototype.</p>
+</section>
+</main>
+<footer>TRADER KENYA ONE • Learn • Analyse • Practise Responsibly<br><span class="small">Educational prototype • No deposits • No live trading</span></footer>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBkiG9MGXLcTT9JhfN51TR2QPYgca0pvqo",
+ authDomain: "trader-kenya-one.firebaseapp.com",
+ projectId: "trader-kenya-one",
+ storageBucket: "trader-kenya-one.firebasestorage.app",
+ messagingSenderId: "11553136737",
+ appId: "1:11553136737:web:07cdbaee53e32539204a20",
+ measurementId: "G-0QJQRKC7Y8"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function message(el,txt,type=''){el.textContent=txt;el.className='small '+type}
+function friendlyError(error){const c=error?.code||'';if(c.includes('email-already-in-use'))return 'This email already has an account. Please log in.';if(c.includes('invalid-email'))return 'Please enter a valid email address.';if(c.includes('weak-password'))return 'Please choose a stronger password (at least 8 characters).';if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Email or password is incorrect.';if(c.includes('too-many-requests'))return 'Too many attempts. Please wait and try again later.';if(c.includes('network-request-failed'))return 'Internet connection problem. Check your connection and try again.';if(c.includes('unauthorized-domain'))return 'This website address is not authorised in Firebase yet. Add its domain in Firebase Authentication settings.';return 'Something went wrong. Please check your internet connection and try again.'}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('registerForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('fullName').value.trim(),email=$('email').value.trim(),password=$('password').value,confirm=$('confirmPassword').value,btn=$('registerButton'),msg=$('registerMessage');if(password!==confirm){message(msg,'The passwords do not match. Please check them.','error');return}btn.disabled=true;message(msg,'Creating your account securely…');try{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});message(msg,'Your account was created successfully. You are now logged in.','success');$('registerForm').reset()}catch(err){message(msg,friendlyError(err),'error')}finally{btn.disabled=false}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginButton'),msg=$('loginMessage');btn.disabled=true;message(msg,'Signing in…');try{await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);message(msg,'Login successful.','success')}catch(err){message(msg,friendlyError(err),'error')}finally{btn.disabled=false}});
+$('resetButton').addEventListener('click',async()=>{const email=$('loginEmail').value.trim(),msg=$('loginMessage');if(!email){message(msg,'Enter your email address first, then tap Forgot password.','error');return}try{await sendPasswordResetEmail(auth,email);message(msg,'If an account exists for this email, a password reset email has been sent. Check your inbox and spam folder.','success')}catch(err){message(msg,friendlyError(err),'error')}});
+$('logoutButton').addEventListener('click',async()=>{try{await signOut(auth);show('home')}catch(err){alert(friendlyError(err))}});
+onAuthStateChanged(auth,user=>{if(user){$('accountNav').hidden=false;$('accountName').textContent='Welcome, '+(user.displayName||'Trader Kenya One member');$('accountEmail').textContent=user.email||'';if($('account').classList.contains('show'))show('account')}else{$('accountNav').hidden=true;if($('account').classList.contains('show'))show('home')}});
+document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{const m=$('quizMessage');if(b.dataset.answer==='right')message(m,'Correct! A stop-loss helps limit a planned loss.','success');else message(m,'Not quite. A stop-loss helps limit a planned loss; it cannot guarantee profit or remove all risk.','error')}));
+let virtualBalance=10000,simPrice=1.08000;
+function renderDemo(){$('balance').textContent='KSh '+virtualBalance.toLocaleString('en-KE');$('price').textContent=simPrice.toFixed(5)}
+function practice(direction){const stake=Number($('stake').value),msg=$('practiceMessage');if(!Number.isFinite(stake)||stake<100||stake>10000||stake>virtualBalance){message(msg,'Enter a virtual stake from KSh 100 up to your available virtual balance.','error');return}
+const start=simPrice,change=(Math.random()-.5)*.002;simPrice=Math.max(.0001,start+change);const actual=simPrice>start?'up':'down';if(actual===direction){const profit=Math.round(stake*.8);virtualBalance+=profit;message(msg,'Simulated result: price moved '+actual.toUpperCase()+'. Your prediction was correct. Virtual profit: KSh '+profit.toLocaleString('en-KE')+'.','success')}else{virtualBalance-=stake;message(msg,'Simulated result: price moved '+actual.toUpperCase()+'. Your prediction was incorrect. Virtual stake lost: KSh '+stake.toLocaleString('en-KE')+'.','error')}renderDemo()}
+$('predictUp').addEventListener('click',()=>practice('up'));$('predictDown').addEventListener('click',()=>practice('down'));
+$('resetDemo').addEventListener('click',()=>{virtualBalance=10000;simPrice=1.08000;$('practiceMessage').textContent='Demo reset. Your virtual balance is KSh 10,000.';renderDemo()});
+renderDemo();
+</script>
+</body></html><!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trader Kenya One</title>
 <style>
