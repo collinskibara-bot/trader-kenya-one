@@ -328,4 +328,84 @@ updateLessonProgress();
 updateDemoDisplay();
 </script>
 </body>
-</html>
+<script>
+(function () {
+  const canvas = document.getElementById("demoChart");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let price = 1.08000;
+  let candles = [];
+
+  for (let i = 0; i < 30; i++) {
+    const open = price;
+    price += (Math.random() - 0.5) * 0.001;
+    candles.push({
+      open,
+      close: price,
+      high: Math.max(open, price) + Math.random() * 0.0003,
+      low: Math.min(open, price) - Math.random() * 0.0003
+    });
+  }
+
+  function drawChart() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const values = candles.flatMap(c => [c.high, c.low]);
+    const max = Math.max(...values);
+    const min = Math.min(...values);
+    const range = max - min || 0.001;
+
+    ctx.strokeStyle = "#333";
+    ctx.lineWidth = 1;
+
+    for (let i = 1; i < 5; i++) {
+      const y = i * h / 5;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    candles.forEach((c, i) => {
+      const x = i * 19 + 8;
+      const y = v => h - ((v - min) / range) * (h - 20) - 10;
+      const rising = c.close >= c.open;
+
+      ctx.strokeStyle = rising ? "#00c878" : "#ff4545";
+      ctx.fillStyle = ctx.strokeStyle;
+
+      ctx.beginPath();
+      ctx.moveTo(x + 5, y(c.high));
+      ctx.lineTo(x + 5, y(c.low));
+      ctx.stroke();
+
+      const top = Math.min(y(c.open), y(c.close));
+      const height = Math.max(3, Math.abs(y(c.open) - y(c.close)));
+      ctx.fillRect(x, top, 10, height);
+    });
+
+    document.getElementById("price").textContent =
+      price.toFixed(5);
+  }
+
+  function updateChart() {
+    const open = price;
+    price += (Math.random() - 0.5) * 0.001;
+    candles.push({
+      open,
+      close: price,
+      high: Math.max(open, price) + Math.random() * 0.0002,
+      low: Math.min(open, price) - Math.random() * 0.0002
+    });
+
+    if (candles.length > 30) candles.shift();
+    drawChart();
+  }
+
+  drawChart();
+  setInterval(updateChart, 2000);
+})();
+</script></html>
