@@ -127,5 +127,182 @@ const lessonData={
  forex5:{title:'Forex Lesson 5 — Stop-loss and risk',explain:'A stop-loss is an instruction intended to close a position if price reaches a chosen level. It can help limit a planned loss, but fast markets and gaps can cause a different execution price. Never risk money you cannot afford to lose.',example:'Example: Before a hypothetical trade, a learner identifies the price level where the idea is no longer valid. A stop-loss does not guarantee the exact exit price or prevent every loss.',questions:[['What is a stop-loss intended to help with?',['Guaranteeing profit','Limiting a planned loss','Removing all risk'],1],['Does a stop-loss guarantee the exact exit price?',['Yes','No'],1],['Should a beginner borrow money to trade?',['Yes','No'],1]]},
  binary1:{title:'Binary Options Education — Fixed-time contracts',explain:'A binary option is a high-risk contract with a yes/no outcome at a set expiry time. Depending on the contract, a correct outcome may receive a fixed payout and an incorrect one may lose the amount staked. The risk of losing the full stake is significant.',example:'Teaching example only: imagine a fictional contract asks whether a price will be above a level at expiry. This website does not offer contracts, accept stakes or connect to a broker. Real-money binary options are not enabled.',questions:[['A binary option generally has what kind of outcome?',['Yes/no outcome','Guaranteed profit','Savings interest'],0],['What may happen after an incorrect prediction?',['The stake may be lost','A guaranteed refund','Nothing'],0],['Does this website offer real binary contracts?',['Yes','No'],1]]}
 };
-let currentLesson=null;
-function updateLessonProgress(){let done=[];try{done=JSON.parse(localStorage.getItem('tk1_completed_lessons')||'[]')}catch(e){}$('lessonProgress').textCont
+
+let currentLesson = null;
+
+function updateLessonProgress() {
+  let done = [];
+  try {
+    done = JSON.parse(localStorage.getItem('tk1_completed_lessons') || '[]');
+    if (!Array.isArray(done)) done = [];
+  } catch (e) {
+    done = [];
+  }
+  $('lessonProgress').textContent = `${done.length} of ${Object.keys(lessonData).length} lessons completed`;
+}
+
+function openLesson(id) {
+  const lesson = lessonData[id];
+  if (!lesson) return;
+
+  currentLesson = id;
+  $('lessonTitle').textContent = lesson.title;
+  $('lessonExplanation').textContent = lesson.explain;
+  $('lessonExample').textContent = lesson.example;
+  $('lessonResult').textContent = '';
+  $('lessonQuestions').replaceChildren();
+
+  lesson.questions.forEach((question, i) => {
+    const block = document.createElement('div');
+    block.className = 'card';
+
+    const heading = document.createElement('p');
+    heading.textContent = `${i + 1}. ${question[0]}`;
+    block.appendChild(heading);
+
+    question[1].forEach((answer, j) => {
+      const label = document.createElement('label');
+      label.style.display = 'block';
+
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = `lessonAnswer${i}`;
+      radio.value = String(j);
+      radio.style.width = 'auto';
+      radio.required = true;
+
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(' ' + answer));
+      block.appendChild(label);
+    });
+
+    $('lessonQuestions').appendChild(block);
+  });
+
+  $('lessonViewer').hidden = false;
+  $('lessonViewer').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.querySelectorAll('[data-open-lesson]').forEach(button => {
+  button.addEventListener('click', () => {
+    openLesson(button.dataset.openLesson);
+  });
+});
+
+$('backToLessons').addEventListener('click', () => {
+  $('lessonViewer').hidden = true;
+  currentLesson = null;
+});
+
+$('markLesson').addEventListener('click', () => {
+  if (!currentLesson) return;
+
+  const lesson = lessonData[currentLesson];
+  let score = 0;
+  let answered = 0;
+
+  lesson.questions.forEach((question, i) => {
+    const selected = document.querySelector(
+      `input[name="lessonAnswer${i}"]:checked`
+    );
+
+    if (selected) {
+      answered++;
+      if (Number(selected.value) === question[2]) score++;
+    }
+  });
+
+  if (answered !== lesson.questions.length) {
+    $('lessonResult').textContent =
+      'Please answer all three questions before submitting.';
+    return;
+  }
+
+  if (score >= 2) {
+    let done = [];
+    try {
+      done = JSON.parse(localStorage.getItem('tk1_completed_lessons') || '[]');
+      if (!Array.isArray(done)) done = [];
+    } catch (e) {
+      done = [];
+    }
+
+    if (!done.includes(currentLesson)) {
+      done.push(currentLesson);
+      localStorage.setItem('tk1_completed_lessons', JSON.stringify(done));
+    }
+
+    $('lessonResult').textContent =
+      `Well done! You scored ${score}/3. Lesson completed.`;
+    updateLessonProgress();
+  } else {
+    $('lessonResult').textContent =
+      `You scored ${score}/3. Please review the lesson and try again.`;
+  }
+});
+
+document.querySelectorAll('[data-answer]').forEach(button => {
+  button.addEventListener('click', () => {
+    $('quizMessage').textContent =
+      button.dataset.answer === 'right'
+        ? 'Correct! A stop-loss helps limit a planned loss.'
+        : 'Not quite. A stop-loss helps limit a planned loss.';
+  });
+});
+
+let virtualBalance = 10000;
+let virtualPrice = 1.08000;
+
+function updateDemoDisplay() {
+  $('balance').textContent =
+    'KSh ' + virtualBalance.toLocaleString('en-KE');
+  $('price').textContent = virtualPrice.toFixed(5);
+}
+
+function makePrediction(direction) {
+  const stake = Number($('stake').value);
+  const result = $('practiceMessage');
+
+  if (!Number.isFinite(stake) || stake < 100 || stake > 10000) {
+    result.textContent = 'Enter a virtual stake between KSh 100 and KSh 10,000.';
+    return;
+  }
+
+  if (stake > virtualBalance) {
+    result.textContent = 'Your virtual balance is too low. Reset the demo to practise again.';
+    return;
+  }
+
+  const goesUp = Math.random() >= 0.5;
+  virtualPrice += goesUp ? 0.00030 : -0.00030;
+
+  if ((direction === 'up' && goesUp) ||
+      (direction === 'down' && !goesUp)) {
+    const profit = Math.round(stake * 0.8);
+    virtualBalance += profit;
+    result.textContent =
+      `The fictional price moved ${goesUp ? 'UP' : 'DOWN'}. Your prediction was correct. Virtual profit: KSh ${profit.toLocaleString('en-KE')}.`;
+  } else {
+    virtualBalance -= stake;
+    result.textContent =
+      `The fictional price moved ${goesUp ? 'UP' : 'DOWN'}. Your prediction was incorrect. Virtual loss: KSh ${stake.toLocaleString('en-KE')}.`;
+  }
+
+  updateDemoDisplay();
+}
+
+$('predictUp').addEventListener('click', () => makePrediction('up'));
+$('predictDown').addEventListener('click', () => makePrediction('down'));
+
+$('resetDemo').addEventListener('click', () => {
+  virtualBalance = 10000;
+  virtualPrice = 1.08000;
+  $('practiceMessage').textContent = 'Demo reset. Your virtual balance is KSh 10,000.';
+  updateDemoDisplay();
+});
+
+updateLessonProgress();
+updateDemoDisplay();
+</script>
+</body>
+</html>
