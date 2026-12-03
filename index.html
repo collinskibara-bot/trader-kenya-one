@@ -58,9 +58,30 @@ footer{border-top:1px solid var(--line);padding:20px 5%;text-align:center;color:
  <div class="grid">
   <div class="card"><div class="muted">Virtual balance</div><div class="stat" id="balance">KSh 10,000</div></div>
   <div class="card"><div class="muted">Simulated asset</div><div class="stat">EUR/USD</div><div class="small">Fictional starting price: <span id="price">1.08000</span></div></div>
- </div>The webpage at https://s.tradingview.com/embed-widget/advanced-chart/?locale=en#%7B%22autosize%22%3Atrue%2C%22symbol%22%3A%22FX%3AEURUSD%22%2C%22interval%22%3A%2215%22%2C%22timezone%22%3A%22Africa%2FNairobi%22%2C%22theme%22%3A%22dark%22%2C%22style%22%3A%221%22%2C%22allow_symbol_change%22%3Atrue%2C%22support_host%22%3A%22https%3A%2F%2Fwww.tradingview.com%22%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%2C%22utm_source%22%3A%22web-sandbox.oaiusercontent.com%22%2C%22utm_medium%22%3A%22widget%22%2C%22utm_campaign%22%3A%22advanced-chart%22%2C%22page-uri%22%3A%22web-sandbox.oaiusercontent.com%2F%3Fapp%3Dskybridge%26clientPlatform%3Dandroid%26deviceType%3Dmobile%22%7D could not be loaded because:
+ </div>
+<div class="card">
+  <h3 class="gold">Live EUR/USD Market Chart</h3>
+  <p class="small">Live market chart for learning and practice.</p>
 
-net::ERR_BLOCKED_BY_CSP
+  <div class="tradingview-widget-container" style="height:480px;width:100%">
+    <div class="tradingview-widget-container__widget" style="height:450px;width:100%"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+    {
+      "autosize": true,
+      "symbol": "FX:EURUSD",
+      "interval": "15",
+      "timezone": "Africa/Nairobi",
+      "theme": "dark",
+      "style": "1",
+      "locale": "en",
+      "allow_symbol_change": true,
+      "calendar": false,
+      "support_host": "https://www.tradingview.com"
+    }
+    </script>
+  </div>
+</div>
+ 
  <div class="card">
   <h3>Make a practice prediction</h3>
   <p class="muted">Choose whether the fictional price will move up or down in this exercise.</p>
