@@ -178,7 +178,46 @@ $('registerForm').addEventListener('submit',async e=>{e.preventDefault();const n
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginButton'),msg=$('loginMessage');btn.disabled=true;message(msg,'Signing in…');try{await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);message(msg,'Login successful.','success')}catch(err){message(msg,friendlyError(err),'error')}finally{btn.disabled=false}});
 $('resetButton').addEventListener('click',async()=>{const email=$('loginEmail').value.trim(),msg=$('loginMessage');if(!email){message(msg,'Enter your email address first, then tap Forgot password.','error');return}try{await sendPasswordResetEmail(auth,email);message(msg,'If an account exists for this email, a password reset email has been sent. Check your inbox and spam folder.','success')}catch(err){message(msg,friendlyError(err),'error')}});
 $('logoutButton').addEventListener('click',async()=>{try{await signOut(auth);show('home')}catch(err){alert(friendlyError(err))}});
-onAuthStateChanged(auth,user=>{if(user){$('accountNav').hidden=false;$('accountName').textContent='Welcome, '+(user.displayName||'Trader Kenya One member');$('accountEmail').textContent=user.email||'';if($('account').classList.contains('show'))show('account')}else{$('accountNav').hidden=true;if($('account').classList.contains('show'))show('home')}});
+
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    $('accountNav').hidden = false;
+    $('accountName').textContent =
+      'Welcome, ' + (user.displayName || 'Trader Kenya One member');
+    $('accountEmail').textContent = user.email || '';
+
+    try {
+      const token = await user.getIdToken();
+
+      const response = await fetch(
+        'https://trader-kenya-one-api.collinskibara.workers.dev/me',
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        console.error('API connection:', result.message);
+      } else {
+        console.log('Member saved successfully');
+      }
+    } catch (error) {
+      console.error('API connection failed:', error);
+    }
+
+    if ($('account').classList.contains('show')) show('account');
+  } else {
+    $('accountNav').hidden = true;
+    if ($('account').classList.contains('show')) show('home');
+  }
+});
+
 const lessonData={
  forex1:{title:'Forex Lesson 1 — What is Forex?',explain:'Forex means foreign exchange. It is the global market where one currency is exchanged for another. People and organisations exchange currencies for travel, trade and other reasons. Prices can rise or fall, and losses are possible.',example:'Example: If you exchange Kenyan shillings for US dollars before travelling, you are exchanging currencies. This lesson is for learning only, not a recommendation to trade.',questions:[['What does Forex mean?',['Foreign exchange','Fixed income','Foreign expenses'],0],['What is exchanged in Forex?',['Shares only','Currencies','Land'],1],['Are Forex profits guaranteed?',['Yes','No'],1]]},
  forex2:{title:'Forex Lesson 2 — Currency pairs',explain:'Forex prices are usually shown in pairs, such as EUR/USD. EUR is the base currency and USD is the quote currency. The price tells you how many units of the quote currency are needed for one unit of the base currency.',example:'Example: If EUR/USD is 1.0800, one euro is quoted as 1.08 US dollars. This is a made-up teaching example, not a live price.',questions:[['In EUR/USD, what is the base currency?',['USD','EUR','KES'],1],['What does the pair compare?',['Two currencies','Two companies','Two banks'],0],['Is the example price guaranteed to be current?',['Yes','No'],1]]},
