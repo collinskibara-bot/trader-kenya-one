@@ -408,6 +408,54 @@ $('resetDemo').addEventListener('click', () => {
 
 updateLessonProgress();
 updateDemoDisplay();
+document.querySelectorAll('[data-buy]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const user = auth.currentUser;
+
+    if (!user) {
+      alert('Please log in before making a payment.');
+      show('login');
+      return;
+    }
+
+    const plan = button.dataset.buy;
+    const currency = button.dataset.currency;
+
+    button.disabled = true;
+
+    try {
+      const token = await user.getIdToken();
+
+      const response = await fetch(
+        'https://trader-kenya-one-api.collinskibara.workers.dev/paystack/initialize',
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            plan,
+            currency
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Payment could not start.');
+      }
+
+      window.location.href = result.authorization_url;
+
+    } catch (error) {
+      alert(error.message || 'Payment connection failed.');
+      button.disabled = false;
+    }
+  });
+});
+
 </script>
 </body>
 <script>
